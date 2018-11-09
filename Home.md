@@ -40,5 +40,8 @@
 
     java -version
 
+## java进程管理工具
+   jps
+
 
 
