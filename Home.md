@@ -16,4 +16,32 @@
 ## 下载
 选择稳定版Jave，这里选择 [Orache Jave](https://www.java.com/en/download/manual.jsp), 解压到 /home/hadoop/java
 
+## 配置
+在/etc/profile末行处添加如下java环境变量
+
+export JAVA_HOME=/home/haddop/java/jdk1.8.0_171
+export JRE_HOME=/home/hhje/java/jdk1.8.0_171/jre
+export CLASSPATH=.:$CLASSPATH:$JAVA_HOME/lib:$JRE_HOME/lib
+export PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
+1
+2
+3
+4
+使变量配置立即生效
+
+source /etc/profile
+1
+考虑到后续的hadoop启动，额外在~/.bashrc中首行处添加如下环境变量
+
+export JAVA_HOME=/opt/java/jdk1.8.0_171
+1
+立即生效
+
+source ~/.bashrc
+1
+测试java安装配置是否成功
+
+java -version
+
+
 
