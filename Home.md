@@ -30,7 +30,7 @@
 
 考虑到后续的hadoop启动，额外在~/.bashrc中首行处添加如下环境变量
 
-    export JAVA_HOME=/home/antiy/java
+    source /etc/profile
 
 立即生效
 
