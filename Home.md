@@ -2,6 +2,8 @@
 ## 创建用户
     useradd -m hadoop -s /bin/bash
     passwd hadoop
+
+## 增加sudo权限
 为了后续的操作便利，为其添加权限 
 在root用户下，打开/etc/sudoers文件
 
@@ -10,5 +12,8 @@
 并在"root ALL=(ALL) ALL"一行后添加如下内容并保存
 
     hadoop ALL=(ALL) ALL
+# Jave
+## 下载
+选择稳定版Jave，这里选择 [Orache Jave](https://www.java.com/en/download/manual.jsp), 解压到 /home/hadoop/java
 
 
