@@ -1,7 +1,7 @@
 # 准备工作
 ## 创建用户
-    useradd -m hadoop -s /bin/bash
-    passwd hadoop
+    useradd -m antiy -s /bin/bash
+    passwd antiy
 
 ## 增加sudo权限
 为了后续的操作便利，为其添加权限 
@@ -11,37 +11,34 @@
 
 并在"root ALL=(ALL) ALL"一行后添加如下内容并保存
 
-    hadoop ALL=(ALL) ALL
+    antiy ALL=(ALL) ALL
 # Jave
 ## 下载
-选择稳定版Jave，这里选择 [Orache Jave](https://www.java.com/en/download/manual.jsp), 解压到 /home/hadoop/java
+选择稳定版Jave，这里选择 [Orache Jave](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), 解压到 /home/hadoop/java
 
 ## 配置
 在/etc/profile末行处添加如下java环境变量
 
-export JAVA_HOME=/home/haddop/java/jdk1.8.0_171
-export JRE_HOME=/home/hhje/java/jdk1.8.0_171/jre
-export CLASSPATH=.:$CLASSPATH:$JAVA_HOME/lib:$JRE_HOME/lib
-export PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
-1
-2
-3
-4
+    export JAVA_HOME=/home/antiy/java
+    export JRE_HOME=$JAVA_HOME/jre
+    export CLASSPATH=.:$CLASSPATH:$JAVA_HOME/lib:$JRE_HOME/lib
+    export PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
+
 使变量配置立即生效
 
-source /etc/profile
-1
+    source /etc/profile
+
 考虑到后续的hadoop启动，额外在~/.bashrc中首行处添加如下环境变量
 
-export JAVA_HOME=/opt/java/jdk1.8.0_171
-1
+    export JAVA_HOME=/home/antiy/java
+
 立即生效
 
-source ~/.bashrc
-1
+    source ~/.bashrc
+
 测试java安装配置是否成功
 
-java -version
+    java -version
 
 
 
