@@ -121,5 +121,25 @@ HADOOP_LOG_DIR | $HADOOP_HOME/logs | hadoop日志目录
 HADOOP_HEAPSIZE | 1000M | hadoop使用内存
 YARN_HEAPSIZE | 1000M | yarn使用内存
 
+2. 进程配置
+
+打开 etc/hadoop/core-site.xml 
+
+配置 | 默认值 | 说明
+--- | --- | ---
+fs.defaultFS | hdfs://localhost:9000 | NameNode URI
+io.file.buffer.size | 131072 | IO缓存
+
+打开 etc/hadoop/hdfs-site.xml
+
+*配置NameNode*
+
+配置 | 默认值 | 说明
+--- | --- | ---
+dfs.namenode.name.dir | N/A | NameNode节点存储位置，支持逗号分隔的路径
+dfs.hosts / dfs.hosts.exclude | N/A | DataNode 节点列表(排除列表)
+dfs.blocksize | 268435456 | HDFS磁盘块大小
+dfs.namenode.handler.count | 100 | NameNode的线程数量处理DataNode 的请求
+dfs.replication | 1 | 默认副本数量
 
 
