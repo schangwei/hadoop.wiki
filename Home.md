@@ -12,9 +12,9 @@
 并在"root ALL=(ALL) ALL"一行后添加如下内容并保存
 
     antiy ALL=(ALL) ALL
-# Jave
+# Java
 ## 下载
-选择稳定版Jave，这里选择 [Orache Jave](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), 解压到 /home/hadoop/java
+选择稳定版Java，这里选择 [Orache Jave](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html), 解压到 /home/hadoop/java
 
 ## 配置
 在/etc/profile末行处添加如下java环境变量
