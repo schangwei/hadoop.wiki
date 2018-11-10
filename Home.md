@@ -109,7 +109,42 @@ hadoop进程日志输出到$HADOOP_LOG_DIR(默认输出$HADOOP_HOME/logs).
 ### 配置
 [官网配置指南](http://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
 
-1. 环境配置
+1. 基础配置
+
+所有服务器设置 /etc/hosts
+
+* 10.0.0.1    master
+* 10.0.0.2    slave1
+* 10.0.0.3    slave2
+
+设置master对全部slave进行免密登录，设置所有slave对master免密登录。
+
+slave:
+
+    ssh-copy-id -i ~/.ssh/id_rsa antiy@master
+
+master:
+
+    ssh-copy-id -i ~/.ssh/id_rsa antiy@slave1
+    ssh-copy-id -i ~/.ssh/id_rsa antiy@slave2
+
+打开 /etc/profile, 进行如下配置:
+
+    #HADOOP
+    export HADOOP_HOME=/home/antiy/hadoop/
+    export PATH=$PATH:$HADOOP_HOME/bin
+    export PATH=$PATH:$HADOOP_HOME/sbin
+    export HADOOP_MAPRED_HOME=$HADOOP_HOME
+    export HADOOP_COMMON_HOME=$HADOOP_HOME
+    export HADOOP_HDFS_HOME=$HADOOP_HOME
+    export YARN_HOME=$HADOOP_HOME
+    export HADOOP_ROOT_LOGGER=INFO,console
+    export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+    export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
+    export HADOOP_PID_DIR=/home/antiy/data/pid
+    export HADOOP_LOG_DIR=/home/antiy/data/logs
+
+2. 环境配置
 
 打开etc/hadoop/hadoop-env.sh
 
@@ -121,7 +156,7 @@ HADOOP_LOG_DIR | $HADOOP_HOME/logs | hadoop日志目录
 HADOOP_HEAPSIZE | 1000M | hadoop使用内存
 YARN_HEAPSIZE | 1000M | yarn使用内存
 
-2. 进程配置
+3. 进程配置
 
 打开 etc/hadoop/core-site.xml 
 
@@ -129,6 +164,7 @@ YARN_HEAPSIZE | 1000M | yarn使用内存
 --- | --- | ---
 fs.defaultFS | hdfs://localhost:9000 | NameNode URI
 io.file.buffer.size | 131072 | IO缓存
+hadoop.tmp.dir | N/A | 临时文件目录
 
 打开 etc/hadoop/hdfs-site.xml
 
@@ -141,11 +177,41 @@ dfs.hosts / dfs.hosts.exclude | N/A | DataNode 节点列表(排除列表)
 dfs.blocksize | 268435456 | HDFS磁盘块大小
 dfs.namenode.handler.count | 100 | NameNode的线程数量处理DataNode 的请求
 dfs.replication | 1 | 默认副本数量
+dfs.namenode.secondary.http-address | master:50090 |第2个NameNode节点HTTP地址 
 
 *配置DataNode*
 配置 | 默认值 | 说明
 --- | --- | ---
 dfs.datanode.data.dir | N/A | DataNode节点存储位置，支持逗号分隔的路径
+
+打开 etc/hadoop/mapred-site.xml
+
+    cp mapred-site.xml.template mapred-site.xml
+
+*配置MapReduce*
+
+配置 | 默认值 | 说明
+--- | --- | ---
+mapreduce.framework.name | yarn	 | 执行框架设置为Hadoop YARN
+mapreduce.jobhistory.address | master:10020 | MapReduce JobHistory Server
+mapreduce.jobhistory.webapp.address | master:19888 | MapReduce JobHistory Server Web UI 
+
+打开 etc/hadoop/yarn-site.xml
+
+*配置YARN*
+
+配置 | 默认值 | 说明
+--- | --- | ---
+yarn.nodemanager.aux-services | mapreduce_shuffle | 需要为Map Reduce应用程序设置的Shuffle服务。
+yarn.resourcemanager.address | master:8030 | 客户端提交任务
+yarn.resourcemanager.scheduler.address | master:8031 | 获取资源服务
+yarn.resourcemanager.resource-tracker.address | master:8032 | 节点管理服务
+yarn.resourcemanager.admin.address | master:8033 | 管理命令服务
+yarn.resourcemanager.webapp.address | master:8034 | WEB UI
+
+
+
+
 
 
 
