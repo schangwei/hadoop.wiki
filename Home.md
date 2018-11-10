@@ -142,4 +142,10 @@ dfs.blocksize | 268435456 | HDFS磁盘块大小
 dfs.namenode.handler.count | 100 | NameNode的线程数量处理DataNode 的请求
 dfs.replication | 1 | 默认副本数量
 
+*配置DataNode*
+配置 | 默认值 | 说明
+--- | --- | ---
+dfs.datanode.data.dir | N/A | DataNode节点存储位置，支持逗号分隔的路径
+
+
 
