@@ -79,7 +79,7 @@ etc/hadoop/hdfs-site.xml:
     cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
     chmod 0600 ~/.ssh/authorized_keys
 
-### 执行
+### 启动
 1. 初始化文件系统
 
     bin/hdfs namenode -format
@@ -105,6 +105,21 @@ hadoop进程日志输出到$HADOOP_LOG_DIR(默认输出$HADOOP_HOME/logs).
 
     sbin/stop-dfs.sh
 
+## 完整集群模式
+### 配置
+[官网配置指南](http://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/ClusterSetup.html)
+
+1. 环境配置
+
+打开etc/hadoop/hadoop-env.sh
+
+配置 | 默认值 | 说明
+--- | --- | ---
+JAVA_HOME | $JAVA_HOME | JDK环境变量
+HADOOP_PID_DIR | $HADOOP_PID_DIR | hadoop进程ID
+HADOOP_LOG_DIR | $HADOOP_HOME/logs | hadoop日志目录
+HADOOP_HEAPSIZE | 1000M | hadoop使用内存
+YARN_HEAPSIZE | 1000M | yarn使用内存
 
 
 
