@@ -180,6 +180,7 @@ dfs.replication | 1 | 默认副本数量
 dfs.namenode.secondary.http-address | master:50090 |第2个NameNode节点HTTP地址 
 
 *配置DataNode*
+
 配置 | 默认值 | 说明
 --- | --- | ---
 dfs.datanode.data.dir | N/A | DataNode节点存储位置，支持逗号分隔的路径
@@ -207,9 +208,31 @@ yarn.resourcemanager.address | master:8030 | 客户端提交任务
 yarn.resourcemanager.scheduler.address | master:8031 | 获取资源服务
 yarn.resourcemanager.resource-tracker.address | master:8032 | 节点管理服务
 yarn.resourcemanager.admin.address | master:8033 | 管理命令服务
-yarn.resourcemanager.webapp.address | master:8034 | WEB UI
+yarn.resourcemanager.webapp.address | master:8088 | WEB UI
 
+4. 设置slave
+打开 etc/hadoop/slaves,设置如下：
+    
+    slave1
+    slave2
 
+在所有slave同步hadoop代码，并设置
+
+### 启动集群
+
+1. master上格式化NameNode
+
+    hadoop namenode -format
+
+2. 启动集群
+
+    start-all.sh
+
+3. 关闭集群
+
+    stop-all.sh
+
+ 
 
 
 
