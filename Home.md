@@ -84,12 +84,27 @@ etc/hadoop/hdfs-site.xml:
 
     bin/hdfs namenode -format
 
-2. 开启名字节点和数据节点的进程
+2. 开启NameNode和DataNode的进程
 
     sbin/start-dfs.sh
 
 hadoop进程日志输出到$HADOOP_LOG_DIR(默认输出$HADOOP_HOME/logs).
-3. 
+
+3. 浏览NameNode web访问接口查看状态，默认的访问地址:
+
+    NameNode - http://localhost:50070/
+
+4. 在HDFS系统上执行命令例子
+
+    bin/hdfs dfs -mkdir <远程目录>
+    bin/hdfs dfs -put <本地> <远程>
+    bin/hdfs dfs -get <远程> <本地>
+    bin/hdfs dfs -cat <远程>
+
+5. 关闭
+
+    sbin/stop-dfs.sh
+
 
 
 
