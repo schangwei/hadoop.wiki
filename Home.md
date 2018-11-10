@@ -204,9 +204,9 @@ mapreduce.jobhistory.webapp.address | master:19888 | MapReduce JobHistory Server
 配置 | 默认值 | 说明
 --- | --- | ---
 yarn.nodemanager.aux-services | mapreduce_shuffle | 需要为Map Reduce应用程序设置的Shuffle服务。
-yarn.resourcemanager.address | master:8030 | 客户端提交任务
-yarn.resourcemanager.scheduler.address | master:8031 | 获取资源服务
-yarn.resourcemanager.resource-tracker.address | master:8032 | 节点管理服务
+yarn.resourcemanager.address | master:8032 | 客户端提交任务
+yarn.resourcemanager.scheduler.address | master:8030 | 获取资源服务
+yarn.resourcemanager.resource-tracker.address | master:8031 | 节点管理服务
 yarn.resourcemanager.admin.address | master:8033 | 管理命令服务
 yarn.resourcemanager.webapp.address | master:8088 | WEB UI
 
