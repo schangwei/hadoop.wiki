@@ -44,5 +44,52 @@
 
     jps
 
+# hadoop
+## 下载
+选择兼容性好的稳定版[hadoop-2.7.7](http://mirror.bit.edu.cn/apache/hadoop/common/hadoop-2.7.7/hadoop-2.7.7.tar.gz), 解压释放到 **/home/antiy/hadoop**
+
+## 伪分布式模式
+### 配置
+
+etc/hadoop/core-site.xml:
+
+    <configuration>
+        <property>
+            <name>fs.defaultFS</name>
+            <value>hdfs://localhost:9000</value>
+        </property>
+    </configuration>
+
+etc/hadoop/hdfs-site.xml:
+
+    <configuration>
+        <property>
+            <name>dfs.replication</name>
+            <value>1</value>
+        </property>
+    </configuration>
+
+### ssh免密登录
+
+    ssh localhost
+
+如果ssh不能免密登录，请执行如下命令:
+
+    ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
+    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+    chmod 0600 ~/.ssh/authorized_keys
+
+### 执行
+1. 初始化文件系统
+
+    bin/hdfs namenode -format
+
+2. 开启名字节点和数据节点的进程
+
+    sbin/start-dfs.sh
+
+hadoop进程日志输出到$HADOOP_LOG_DIR(默认输出$HADOOP_HOME/logs).
+3. 
+
 
 
