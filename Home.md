@@ -216,7 +216,7 @@ yarn.resourcemanager.webapp.address | master:8088 | WEB UI
     slave1
     slave2
 
-在所有slave同步hadoop代码，并设置
+在所有slave同步hadoop代码，并设置好相应的环境变量
 
 ### 启动集群
 
