@@ -131,7 +131,7 @@ master:
 打开 /etc/profile, 进行如下配置:
 
     #HADOOP
-    export HADOOP_HOME=/home/antiy/hadoop/
+    export HADOOP_HOME=/home/antiy/hadoop
     export PATH=$PATH:$HADOOP_HOME/bin
     export PATH=$PATH:$HADOOP_HOME/sbin
     export HADOOP_MAPRED_HOME=$HADOOP_HOME
@@ -140,7 +140,7 @@ master:
     export YARN_HOME=$HADOOP_HOME
     export HADOOP_ROOT_LOGGER=INFO,console
     export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
-    export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
+    export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib/native"
     export HADOOP_PID_DIR=/home/antiy/data/pid
     export HADOOP_LOG_DIR=/home/antiy/data/logs
 
@@ -211,8 +211,9 @@ yarn.resourcemanager.admin.address | master:8033 | 管理命令服务
 yarn.resourcemanager.webapp.address | master:8088 | WEB UI
 
 4. 设置slave
+
 打开 etc/hadoop/slaves,设置如下：
-    
+
     slave1
     slave2
 
