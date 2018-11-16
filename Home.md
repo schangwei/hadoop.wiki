@@ -233,7 +233,43 @@ yarn.resourcemanager.webapp.address | master:8088 | WEB UI
 
     stop-all.sh
 
- 
+# ZooKeeper
+
+ZooKeeper集群最少创建3个节点，且必须为奇数节点，建议最多不要超过7个节点，因为写入成本要高于读取成本。
+
+参考链接：
+    
+    https://www.w3cschool.cn/zookeeper/zookeeper_overview.html
+
+## 下载
+
+    wget http://mirror.bit.edu.cn/apache/zookeeper/stable/zookeeper-3.4.12.tar.gz
+
+解压到/home/antiy/zookeeper目录。
+
+## 配置
+
+    cp conf/zoo_sample.cfg conf/zoo.cfg
+    vi conf/zoo.cfg
+
+    tickTime = 2000
+    dataDir = /home/antiy/data/storge/zookeeper
+    clientPort = 2181
+    initLimit = 10
+    syncLimit = 5
+
+## 启动server
+    
+    bin/zkServer.sh start
+    
+## 启动CLI
+
+    bin/zkCli.sh
+
+## 关闭server
+
+    bin/zkServer.sh stop
+
 
 
 
