@@ -45,3 +45,83 @@
 ## 关闭服务
     
     bin/stop-hbase.sh
+
+# 伪分布式模式
+
+# 完全分布式模式
+
+HBase完全分布式模式需要依赖Hadoop，请先配置完成Hadoop完全分布式模式。HBASE 角色分为主节点、备份节点和若干从节点。
+
+## 准备工作
+
+1. 确保HBASE 主节点和备用节点对所有的数据从节点具备免密码登录
+
+## 配置
+
+**hbase-env.sh**
+
+1. 设置Hbase不自己管理zookeeper, 默认是true, 当然如果你想让Hbase自己管理设置为true
+
+    export HBASE_MANAGES_ZK=false
+
+**hbase-site.xml**
+
+    <configuration>
+        //设置HBASE数据存储位置，分布式模式应该存储在HDFS
+        <property>
+            <name>hbase.rootdir</name>
+            <value>hdfs://master:9000/hbase</value>
+        </property>
+        //设置为分布式模式
+        <property>
+          <name>hbase.cluster.distributed</name>
+          <value>true</value>
+        </property>
+        //设置zookeeper节点
+        <property>
+            <name>hbase.zookeeper.quorum</name>
+            <value>master,slave1,slave1</value>
+        </property>
+        //设置zookeeper使用的端口
+        <property>
+            <name>hbase.zookeeper.property.clientPort</name>
+            <value>2181</value> 
+        </property>
+        // zookeeper保持信息的文件
+        <property>
+            <name>hbase.zookeeper.property.dataDir</name>
+            <value>/home/antiy/data/storge/hbase/zookeeper</value>
+        </property>
+    </configuration>
+
+**conf/regionservers**
+
+配置从节点列表
+
+**conf/backup-masters**
+
+配置备份节点列表
+
+将conf文件夹同步到全部节点
+
+## 启动集群
+
+    bin/start-hbase.sh
+
+## 关闭集群
+
+    bin/stop-hbase.sh
+
+# web管理界面
+
+增加hbase-site.xml 配置
+
+    // hbase web管理界面
+    <property>
+        <name>hbase.master.info.port</name>
+        <value>60010</value>
+    </property>
+
+
+
+
