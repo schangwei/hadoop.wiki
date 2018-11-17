@@ -122,6 +122,18 @@ HBase完全分布式模式需要依赖Hadoop，请先配置完成Hadoop完全分
         <value>60010</value>
     </property>
 
+# 异常修复
+
+问题:
+
+    Java HotSpot(TM) 64-Bit Server VM warning: ignoring option PermSize=128m; support was removed in 8.0
+
+解决方案：conf/hbase-env.sh 注释如下：
+
+    #export HBASE_MASTER_OPTS="$HBASE_MASTER_OPTS -XX:PermSize=128m -XX:MaxPermSize=128m -XX:ReservedCodeCacheSize=256m"
+    #export HBASE_REGIONSERVER_OPTS="$HBASE_REGIONSERVER_OPTS -XX:PermSize=128m -XX:MaxPermSize=128m -XX:ReservedCodeCacheSize=256m"
+
+
 
 
 
