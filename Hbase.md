@@ -122,7 +122,7 @@ HBase完全分布式模式需要依赖Hadoop，请先配置完成Hadoop完全分
         <value>60010</value>
     </property>
 
-# 异常修复
+# 异常处理
 
 问题:
 
