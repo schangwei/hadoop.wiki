@@ -185,3 +185,28 @@ yarn.resourcemanager.webapp.address | master:8088 | WEB UI
 3. 关闭集群
 
     stop-all.sh
+
+# 异常处理
+
+问题:
+
+    ERROR org.apache.hadoop.hdfs.server.datanode.DirectoryScanner: dfs.datanode.directoryscan.throttle.limit.ms.per.sec set to value below 1 ms/sec. Assuming default value of 1000
+
+解决方案，编辑增加 hdfs-site.xml：
+
+    <property>
+      <name>dfs.datanode.directoryscan.throttle.limit.ms.per.sec</name>
+      <value>1000</value>
+    </property>
+
+问题：
+
+    ERROR org.apache.hadoop.hdfs.server.datanode.DataNode: xxxxxx:50010:DataXceiver error processing WRITE_BLOCK operation  src: /aaaaaa:58294 dst: /bbbbbb:50010
+
+
+解决方案，编辑增加 hdfs-site.xml：
+
+    <property>
+        <name>dfs.datanode.max.transfer.threads</name>
+        <value>8192</value>
+    </property>
