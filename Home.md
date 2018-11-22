@@ -7,3 +7,5 @@
 3. [Hadoop(dfs/yarn/mapreduce)](https://github.com/schangwei/hadoop/wiki/Hadoop)
 
 4. [ZooKeeper](https://github.com/schangwei/hadoop/wiki/ZooKeeper)
+
+5. [Hbase](https://github.com/schangwei/hadoop/wiki/Hbase)
