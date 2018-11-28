@@ -11,3 +11,7 @@
 5. [Hbase](https://github.com/schangwei/hadoop/wiki/Hbase)
 
 6. [Janusgraph](https://github.com/schangwei/hadoop/wiki/Janusgraph)
+
+# 附属功能
+
+1. [基于NFS挂载HDFS](https://github.com/schangwei/hadoop/wiki/%E5%9F%BA%E4%BA%8ENFS%E6%8C%82%E8%BD%BDHDFS)
