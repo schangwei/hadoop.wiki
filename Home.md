@@ -1,5 +1,7 @@
 # 导航页
 
+## 部署
+
 1. [准备工作](https://github.com/schangwei/hadoop/wiki/%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
 
 2. [Java](https://github.com/schangwei/hadoop/wiki/Java)
@@ -12,6 +14,6 @@
 
 6. [Janusgraph](https://github.com/schangwei/hadoop/wiki/Janusgraph)
 
-## 附录
+## 使用技巧
 
 1. [基于NFS挂载HDFS](https://github.com/schangwei/hadoop/wiki/%E5%9F%BA%E4%BA%8ENFS%E6%8C%82%E8%BD%BDHDFS)
