@@ -8,10 +8,9 @@ NFS可以与DataNode，NameNode或任何HDFS客户端位于同一主机上。
 
 # 服务端配置
 
-打开 core-site.xml 增加配置：
+打开 core-site.xml 增加配置，假设代理用户为**root**：
 
     <property>
-        # 允许用户
         <name>hadoop.proxyuser.root.groups</name>
         <value>*</value>
     </property>
@@ -20,3 +19,16 @@ NFS可以与DataNode，NameNode或任何HDFS客户端位于同一主机上。
         <value>*</value>
     </property>
 
+开启portmap服务，需要root权限: 
+
+    开启服务:
+    hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs start portmap
+    关闭服务:
+    hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs stop portmap
+
+开启nfs3服务，需要普通权限：
+
+    开启服务：
+    hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs start nfs3
+    关闭服务：
+    hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs stop nfs3
