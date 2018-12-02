@@ -32,3 +32,15 @@ NFS可以与DataNode，NameNode或任何HDFS客户端位于同一主机上。
     hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs start nfs3
     关闭服务：
     hadoop/sbin/hadoop-daemon.sh --script /home/antiy/hadoop/bin/hdfs stop nfs3
+
+# 客户端配置
+
+## 验证
+
+    rpcinfo  -p  $nfs_server_ip 
+
+## mount 挂载
+
+    mkdir /data
+    mount -t nfs -o vers=3,proto=tcp,nolock,noacl,sync $nfs_server_ip:/  /data
+    
