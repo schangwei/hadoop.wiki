@@ -17,3 +17,4 @@
 ## 使用技巧
 
 1. [基于NFS挂载HDFS](https://github.com/schangwei/hadoop/wiki/%E5%9F%BA%E4%BA%8ENFS%E6%8C%82%E8%BD%BDHDFS)
+2. [Hadoop性能测试](https://github.com/schangwei/hadoop/wiki/Hadoop%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95)
