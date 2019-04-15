@@ -43,7 +43,7 @@
     mgmt.getVertexLabels();
     mgmt.commit();
 
-    # 获取所有节点标签
+    # 获取所有边标签
     mgmt = graph.openManagement();
     mgmt.getRelationTypes(EdgeLabel.class)
     mgmt.commit();
