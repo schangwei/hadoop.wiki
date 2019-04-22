@@ -9,6 +9,7 @@
 
     # 回滚全部事务
     for(i=0;i<size;i++) {graph.getOpenTransactions().getAt(0).rollback()} //size替换为事务的数量
+    for(tx in graph.getOpenTransactions()) tx.rollback()
 
     # 获取g
     g = graph.traversal()
