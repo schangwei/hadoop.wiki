@@ -1,11 +1,17 @@
 
-# 列出topic
+## 列出topic
 ./bin/kafka-topics.sh --list --zookeeper 01.zookeeper.antiycloud.com
 
-# 描述topic
+## 描述topic
 ./bin/kafka-topics.sh --describe --zookeeper 01.zookeeper.antiycloud.com
 
-# 删除topic
+## 删除topic
 ./bin/kafka-topics.sh --delete --topic test --zookeeper 01.zookeeper.antiycloud.com
+
+## 获取消费者Group列表
+./bin/kafka-consumer-groups.sh --list --bootstrap-server 01.kafka.antiycloud.com:9092
+
+## 获取消费者Group 详细信息
+bin/kafka-consumer-groups.sh --bootstrap-server 02.kafka.antiycloud.com:9092 --describe --group tidtest1
 
 
