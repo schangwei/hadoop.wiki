@@ -17,4 +17,7 @@ bin/kafka-topics.sh --create --zookeeper 01.zookeeper.antiycloud.com --replicati
 ## 获取消费者Group 详细信息
 bin/kafka-consumer-groups.sh --bootstrap-server 02.kafka.antiycloud.com:9092 --describe --group tidtest1
 
+## 删除消费者Group
+./bin/kafka-consumer-groups.sh --delete --bootstrap-server 01.kafka.antiycloud.com:9092 --group tidtest2
+
 
