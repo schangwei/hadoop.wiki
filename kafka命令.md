@@ -1,4 +1,7 @@
 
+## 创建topic（60个分区，2个副本）
+bin/kafka-topics.sh --create --zookeeper 01.zookeeper.antiycloud.com --replication-factor 2 --partitions 60 --topic test
+
 ## 列出topic
 ./bin/kafka-topics.sh --list --zookeeper 01.zookeeper.antiycloud.com
 
