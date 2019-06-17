@@ -4,3 +4,8 @@
 
 # 描述topic
 ./bin/kafka-topics.sh --describe --zookeeper 01.zookeeper.antiycloud.com
+
+# 删除topic
+./bin/kafka-topics.sh --delete --topic test --zookeeper 01.zookeeper.antiycloud.com
+
+
