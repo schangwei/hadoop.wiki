@@ -5,6 +5,13 @@ bin/kafka-topics.sh --create --zookeeper 01.zookeeper.antiycloud.com --replicati
 ## 列出topic
 ./bin/kafka-topics.sh --list --zookeeper 01.zookeeper.antiycloud.com
 
+## 消费
+./bin/kafka-console-consumer.sh --bootstrap-server 01.kafka.antiycloud.com:9092 --topic test --from-beginning
+
+## 生产
+./bin/kafka-console-producer.sh --broker-list 01.kafka.antiycloud.com:9092 --topic test
+
+
 ## 描述topic
 ./bin/kafka-topics.sh --describe --zookeeper 01.zookeeper.antiycloud.com
 
