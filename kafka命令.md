@@ -27,4 +27,7 @@ bin/kafka-consumer-groups.sh --bootstrap-server 02.kafka.antiycloud.com:9092 --d
 ## 删除消费者Group
 ./bin/kafka-consumer-groups.sh --delete --bootstrap-server 01.kafka.antiycloud.com:9092 --group tidtest2
 
+## 重置offset
+bin/kafka-consumer-groups.sh --bootstrap-server a02.kafka.antiycloud.com:9092 --group group_test --topic scw_test_topic --execute --reset-offsets --to-offset 1
+
 
