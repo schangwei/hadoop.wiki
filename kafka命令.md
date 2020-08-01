@@ -30,4 +30,41 @@ bin/kafka-consumer-groups.sh --bootstrap-server 02.kafka.antiycloud.com:9092 --d
 ## 重置offset
 bin/kafka-consumer-groups.sh --bootstrap-server a02.kafka.antiycloud.com:9092 --group group_test --topic scw_test_topic --execute --reset-offsets --to-offset 1
 
+## 增加副本
+bin/kafka-reassign-partitions.sh --zookeeper a01.zookeeper.antiycloud.com,a02.zookeeper.antiycloud.com,a03.zookeeper.antiycloud.com --reassignment-json-file /dev/shm/a.json --execute
+
+bin/kafka-reassign-partitions.sh --zookeeper a01.zookeeper.antiycloud.com,a02.zookeeper.antiycloud.com,a03.zookeeper.antiycloud.com --reassignment-json-file /dev/shm/a.json --verify
+
+{
+  "version": 1,
+  "partitions": [
+    {
+      "topic": "test",
+      "partition": 0,
+      "replicas": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "topic": "test",
+      "partition": 1,
+      "replicas": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "topic": "test",
+      "partition": 2,
+      "replicas": [
+        1,
+        2,
+        0
+      ]
+    }
+  ]
+}
 
